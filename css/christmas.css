@@ -1,0 +1,258 @@
+/* ===== Lumi Liv — Christmas season layer =====
+   Snowfall, string lights, hanging baubles, the wavy-cutout Christmas Edit,
+   gallery filters + lightbox, and a few small interaction helpers.
+   Fonts are inherited from style.css (Merriweather / Raleway). */
+:root {
+  --pine: #1F3B2C;
+  --pine-deep: #142A1F;
+  --berry: #B3402B;
+  --snow: #FFFDF8;
+}
+
+.wave-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- scroll progress ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+  background: linear-gradient(90deg, var(--berry), var(--gold), var(--pine));
+  transform-origin: 0 50%; transform: scaleX(0);
+  z-index: 60; pointer-events: none;
+}
+
+/* ---------- snowfall ---------- */
+.snow-canvas {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 40;
+}
+.snow-toggle {
+  position: fixed; right: 18px; bottom: 84px; z-index: 55;
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 500 0.78rem/1 var(--sans); letter-spacing: 0.03em;
+  color: var(--brown-ink); background: rgba(255,253,248,0.92);
+  border: 1px solid rgba(43,27,14,0.15); border-radius: var(--radius-pill);
+  padding: 10px 14px; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(43,27,14,0.12);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: transform .25s ease, background .25s ease;
+}
+.snow-toggle:hover { transform: translateY(-2px); }
+.snow-toggle svg { width: 16px; height: 16px; }
+.snow-toggle[aria-pressed="false"] { opacity: .75; }
+@media (max-width: 640px) {
+  .snow-toggle { width: 40px; height: 40px; padding: 0; justify-content: center; right: 25px; border-radius: 50%; }
+  .snow-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+/* ---------- floating WhatsApp ---------- */
+.wa-float {
+  position: fixed; right: 18px; bottom: 18px; z-index: 55;
+  width: 54px; height: 54px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #25D366; color: #fff;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+  transition: transform .25s ease;
+}
+.wa-float:hover { transform: scale(1.08) rotate(-6deg); }
+.wa-float svg { width: 28px; height: 28px; }
+.wa-float::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid #25D366; animation: wa-ping 2.6s ease-out infinite;
+}
+@keyframes wa-ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
+
+/* ---------- string lights across the hero ---------- */
+.xmas-lights {
+  position: absolute; left: 0; right: 0; top: 74px; height: 46px;
+  pointer-events: none; z-index: 3;
+}
+.xmas-lights svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.xmas-lights .wire { fill: none; stroke: rgba(30,40,30,0.55); stroke-width: 1.4; }
+.xmas-lights .bulb { animation: twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 0; }
+.xmas-lights .bulb:nth-child(3n)   { animation-delay: .4s; }
+.xmas-lights .bulb:nth-child(3n+1) { animation-delay: 1.1s; }
+.xmas-lights .bulb:nth-child(4n)   { animation-duration: 3.1s; }
+@keyframes twinkle {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px currentColor); }
+  50% { opacity: .45; filter: none; }
+}
+
+/* ---------- hanging baubles ---------- */
+.baubles {
+  position: absolute; top: 0; right: clamp(16px, 4vw, 60px);
+  display: flex; gap: 22px; z-index: 4; pointer-events: none;
+}
+.bauble {
+  pointer-events: auto; cursor: grab;
+  transform-origin: 50% 0;
+  animation: sway 5s ease-in-out infinite;
+}
+.bauble:nth-child(2) { animation-duration: 6.2s; animation-delay: -1.5s; }
+.bauble:nth-child(3) { animation-duration: 4.6s; animation-delay: -3s; }
+.bauble.is-swung { animation: swing-hard 1.4s cubic-bezier(.3,1.6,.5,1) 1, sway 5s ease-in-out 1.4s infinite; }
+.bauble svg { display: block; overflow: visible; }
+@keyframes sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes swing-hard { 0% { transform: rotate(0); } 25% { transform: rotate(22deg); } 50% { transform: rotate(-14deg); } 75% { transform: rotate(7deg); } 100% { transform: rotate(-4deg); } }
+@media (max-width: 900px) { .baubles { display: none; } .xmas-lights { top: 66px; height: 36px; } }
+
+/* ---------- wavy section edges ---------- */
+.wave-edge { display: block; width: 100%; height: clamp(40px, 6vw, 90px); }
+.wave-edge path { fill: var(--pine); }
+
+/* ---------- The Christmas Edit ---------- */
+.xmas-edit {
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(166,146,61,0.18), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(179,64,43,0.18), transparent 45%),
+    var(--pine);
+  color: var(--snow);
+  padding: 40px var(--gutter) 70px;
+  overflow: hidden;
+}
+.xmas-edit-inner { max-width: var(--container); margin: 0 auto; position: relative; z-index: 1; }
+.xmas-edit .eyebrow { color: var(--gold); }
+.xmas-edit h2 {
+  font-size: clamp(2rem, 4.6vw, 3.4rem); margin: 10px 0 14px; color: var(--snow);
+  letter-spacing: -0.01em;
+}
+.xmas-edit .xmas-intro { max-width: 560px; opacity: .85; line-height: 1.7; margin: 0 0 50px; }
+.xmas-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 44px);
+}
+.xmas-card { text-align: center; perspective: 900px; }
+.xmas-card:nth-child(3n+2) { margin-top: 48px; }
+.xmas-cut-wrap {
+  position: relative; aspect-ratio: 1; margin: 0 auto 18px; width: min(100%, 320px);
+  transform-style: preserve-3d; transition: transform .5s cubic-bezier(.22,.9,.3,1);
+}
+.xmas-ring {
+  position: absolute; inset: -5%; width: 110%; height: 110%;
+  animation: ring-spin 40s linear infinite; pointer-events: none;
+}
+.xmas-ring path { fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-dasharray: 2 7; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.xmas-card:nth-child(even) .xmas-ring { animation-direction: reverse; }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+.xmas-cut {
+  position: absolute; inset: 0; overflow: hidden; background: var(--pine-deep);
+  -webkit-clip-path: url(#wave-scallop); clip-path: url(#wave-scallop);
+}
+.xmas-cut.shape-blob { -webkit-clip-path: url(#wave-blob); clip-path: url(#wave-blob); }
+.xmas-cut.shape-arch { -webkit-clip-path: url(#wave-arch); clip-path: url(#wave-arch); }
+.xmas-cut img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transform: scale(1.04); transition: transform .9s cubic-bezier(.22,.9,.3,1), filter .6s ease;
+  filter: saturate(1.05);
+}
+.xmas-card:hover .xmas-cut img { transform: scale(1.14) rotate(1.5deg); filter: saturate(1.15) brightness(1.04); }
+.xmas-cut::after { /* soft vignette so every photo sits in the same light */
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 40%, transparent 55%, rgba(20,42,31,0.35));
+  pointer-events: none;
+}
+.xmas-card h3 { font-size: 1.15rem; margin: 0 0 4px; color: var(--snow); }
+.xmas-card .note { display: block; font-size: .85rem; opacity: .7; margin-bottom: 12px; }
+.xmas-ask {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+  color: var(--snow); text-decoration: none;
+  border: 1px solid rgba(255,253,248,0.35); border-radius: var(--radius-pill);
+  padding: 8px 16px; transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+.xmas-ask:hover, .xmas-ask:focus-visible { background: var(--snow); color: var(--pine); border-color: var(--snow); }
+.xmas-ask span { transition: transform .3s ease; }
+.xmas-ask:hover span { transform: translateX(3px); }
+.xmas-sprig { position: absolute; width: 140px; opacity: .9; pointer-events: none; }
+.xmas-sprig.s1 { top: 10px; right: 4%; transform: rotate(18deg); }
+.xmas-sprig.s2 { bottom: 20px; left: 3%; transform: rotate(-150deg); }
+@media (max-width: 900px) {
+  .xmas-grid { grid-template-columns: repeat(2, 1fr); }
+  .xmas-card:nth-child(3n+2) { margin-top: 0; }
+  .xmas-card:nth-child(even) { margin-top: 36px; }
+  .xmas-sprig { width: 90px; }
+}
+@media (max-width: 480px) {
+  .xmas-grid { gap: 26px 14px; }
+  .xmas-card h3 { font-size: 1rem; }
+  .xmas-ask { padding: 7px 12px; font-size: .74rem; }
+}
+
+/* ---------- wavy cutouts elsewhere ---------- */
+.occasion-circle {
+  border: none !important; border-radius: 0 !important;
+  -webkit-clip-path: url(#wave-scallop); clip-path: url(#wave-scallop);
+  transition: transform .5s cubic-bezier(.22,.9,.3,1);
+}
+.occasion-item { cursor: default; }
+.occasion-item:hover .occasion-circle { transform: translateY(-6px) rotate(-4deg) scale(1.04); }
+.occasion-circle img { transition: transform .8s ease; }
+.occasion-item:hover .occasion-circle img { transform: scale(1.1); }
+.founder-photo img { -webkit-clip-path: url(#wave-blob); clip-path: url(#wave-blob); }
+
+/* ---------- gallery: filters, captions, lightbox ---------- */
+.gallery-filters {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  margin: -6px auto 30px; padding: 0 var(--gutter);
+}
+.gallery-filters button {
+  font: 500 .82rem/1 var(--sans); letter-spacing: .03em;
+  padding: 10px 18px; border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(43,27,14,0.22); background: transparent; color: var(--brown-ink);
+  cursor: pointer; transition: all .25s ease;
+}
+.gallery-filters button:hover { border-color: var(--brown-ink); }
+.gallery-filters button[aria-pressed="true"] { background: var(--brown-ink); color: var(--cream); border-color: var(--brown-ink); }
+.gallery-grid .gallery-tile { aspect-ratio: auto !important; border-radius: 14px; }
+.gallery-tile img { aspect-ratio: auto; height: auto !important; transition: transform .8s cubic-bezier(.22,.9,.3,1); }
+.gallery-tile:hover img { transform: scale(1.06); }
+.gallery-tile.is-hidden { display: none; }
+@media (max-width: 640px) { .gallery-grid { column-count: 2 !important; } }
+.gallery-tile .tile-cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 12px;
+  color: var(--snow); font-size: .82rem; font-weight: 600; letter-spacing: .02em;
+  background: linear-gradient(transparent, rgba(30,18,8,0.72));
+  opacity: 0; transform: translateY(8px); transition: all .35s ease;
+}
+.gallery-tile:hover .tile-cap, .gallery-tile:focus-visible .tile-cap { opacity: 1; transform: none; }
+@media (hover: none) { .gallery-tile .tile-cap { opacity: 1; transform: none; } }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; place-items: center; padding: 24px;
+  background: rgba(20,14,8,0.9);
+  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+}
+.lightbox.is-open { opacity: 1; visibility: visible; }
+.lightbox figure { margin: 0; max-width: min(92vw, 900px); text-align: center; }
+.lightbox img {
+  max-width: 100%; max-height: 74vh; border-radius: 14px; display: block; margin: 0 auto;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  transform: scale(.96); transition: transform .35s ease;
+}
+.lightbox.is-open img { transform: none; }
+.lightbox figcaption { color: var(--snow); margin-top: 16px; display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.lightbox figcaption strong { font-family: var(--serif); font-weight: 400; font-size: 1.1rem; }
+.lightbox .lb-btn {
+  position: absolute; width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff;
+  font-size: 1.4rem; cursor: pointer; display: grid; place-items: center;
+  transition: background .2s ease;
+}
+.lightbox .lb-btn:hover { background: rgba(255,255,255,.2); }
+.lightbox .lb-close { top: 18px; right: 18px; }
+.lightbox .lb-prev { left: 18px; top: 50%; translate: 0 -50%; }
+.lightbox .lb-next { right: 18px; top: 50%; translate: 0 -50%; }
+@media (max-width: 640px) { .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 18px; translate: none; } }
+
+/* ---------- hero tiles: gentle depth on hover ---------- */
+.hero-visual-tile img { transition: transform .8s ease; }
+.hero-visual-tile:hover img { transform: scale(1.06); }
+
+/* ---------- machines page: real photos in the frames ---------- */
+.photo-fill { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.22,.9,.3,1); }
+.machine-img:hover .photo-fill, .cap-img-wrap:hover .photo-fill, .machines-hero-img-wrap:hover .photo-fill { transform: scale(1.05); }
+.mh-photo { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bauble, .xmas-ring, .xmas-lights .bulb, .wa-float::after { animation: none !important; }
+}

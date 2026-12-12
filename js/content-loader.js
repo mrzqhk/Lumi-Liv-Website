@@ -163,8 +163,9 @@
     document.getElementById("gallery-heading").textContent = data.gallery.heading;
     const galWrap = document.getElementById("gallery-grid");
     galWrap.innerHTML = data.gallery.items.map((item, i) => `
-        <div class="gallery-tile g${i + 1} reveal" tabindex="0">
+        <div class="gallery-tile g${(i % 6) + 1} reveal" tabindex="0" role="button" data-cat="${escapeHtml(item.category || "")}" aria-label="${escapeHtml(item.alt || "Gallery photo")}">
           ${mediaFill(item.image, item.alt)}
+          ${item.image && item.alt ? `<span class="tile-cap">${escapeHtml(item.alt)}</span>` : ""}
         </div>`).join("");
   }
 
@@ -175,6 +176,36 @@
         <div class="occasion-circle">${mediaFill(item.image, item.label)}</div>
         <span class="occasion-label">${escapeHtml(item.label)}</span>
       </div>`).join("");
+  }
+
+  function renderChristmas(data) {
+    const x = data.christmas;
+    const wrap = document.getElementById("xmas-grid");
+    if (!wrap) return;
+    const section = wrap.closest(".xmas-edit-section");
+    if (!x || !x.items || !x.items.length) { if (section) section.style.display = "none"; return; }
+    if (section) section.style.display = "";
+    document.getElementById("xmas-eyebrow").textContent = x.eyebrow || "";
+    document.getElementById("xmas-heading").textContent = x.heading || "";
+    document.getElementById("xmas-intro").textContent = x.intro || "";
+    const shapes = ["scallop", "blob", "arch"];
+    const outlineD = (shape) => {
+      const el = document.getElementById("outline-" + shape);
+      return el ? el.getAttribute("d") : "";
+    };
+    wrap.innerHTML = x.items.map((item, i) => {
+      const shape = shapes.indexOf(item.shape) >= 0 ? item.shape : shapes[i % 3];
+      return `
+      <article class="xmas-card">
+        <div class="xmas-cut-wrap">
+          <svg class="xmas-ring" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="${outlineD(shape)}"/></svg>
+          <div class="xmas-cut shape-${shape}">${mediaFill(item.image, item.title)}</div>
+        </div>
+        <h3>${escapeHtml(item.title || "")}</h3>
+        <span class="note">${escapeHtml(item.note || "")}</span>
+        <a class="xmas-ask" data-ask="${escapeHtml(item.title || "piece")}" href="#contact" target="_blank" rel="noopener">Ask about this <span>&rarr;</span></a>
+      </article>`;
+    }).join("");
   }
 
   function renderBanner(data) {
@@ -243,10 +274,12 @@
   }
 
   function render(content) {
+    window.LUMI_CONTENT = content;
     renderSection("hero", renderHero, content);
     renderSection("founder", renderFounder, content);
     renderSection("services", renderServices, content);
     renderSection("gallery", renderGallery, content);
+    renderSection("christmas", renderChristmas, content);
     renderSection("occasions", renderOccasions, content);
     renderSection("banner", renderBanner, content);
     renderSection("lifestyle", renderLifestyle, content);
