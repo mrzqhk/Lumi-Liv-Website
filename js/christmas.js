@@ -97,6 +97,58 @@
     navLinks.forEach((a) => { const t = document.querySelector(a.getAttribute("href")); if (t) io.observe(t); });
   }
 
+  /* ---------- button press: ripple from the tap point ---------- */
+  const pressSel = ".btn-primary, .nav-cta, .nav-pill, .btn-outline, .btn-fill, .xmas-ask, .bento-pill, .bento-badge, .gallery-filters button, .snow-toggle, .lb-btn, .newsletter-form button";
+  document.addEventListener("pointerdown", (e) => {
+    const btn = e.target.closest(pressSel);
+    if (!btn || reduced) return;
+    const r = btn.getBoundingClientRect();
+    const dot = document.createElement("span");
+    dot.className = "press-ripple";
+    dot.style.left = (e.clientX - r.left) + "px";
+    dot.style.top = (e.clientY - r.top) + "px";
+    btn.appendChild(dot);
+    setTimeout(() => dot.remove(), 650);
+  });
+
+  /* ---------- hero collage: each card swaps its photo every 3s ---------- */
+  function initHeroCollage() {
+    const slots = ["hero-slides-main", "hero-slides-a", "hero-slides-b"]
+      .map((id) => document.getElementById(id)).filter(Boolean);
+    if (!slots.length) return;
+    const dots = document.getElementById("hero-dots");
+    const main = document.getElementById("hero-slides-main");
+    function paintDots(i, n) {
+      if (!dots) return;
+      if (dots.children.length !== n) dots.innerHTML = "<i></i>".repeat(n);
+      [...dots.children].forEach((d, k) => { d.classList.remove("on"); if (k === i) { void d.offsetWidth; d.classList.add("on"); } });
+    }
+    slots.forEach((slot, n) => {
+      const imgs = [...slot.querySelectorAll(".bento-img")];
+      if (imgs.length < 2) return;
+      let i = 0;
+      if (slot === main) paintDots(0, imgs.length);
+      if (reduced) return;
+      function next() {
+        if (document.hidden) return;
+        imgs.forEach((im) => im.classList.remove("was-active"));
+        imgs[i].classList.remove("is-active"); imgs[i].classList.add("was-active");
+        i = (i + 1) % imgs.length;
+        imgs[i].classList.add("is-active");
+        if (slot === main) paintDots(i, imgs.length);
+      }
+      // stagger the three cards so they never change at the same moment
+      setTimeout(() => { next(); setInterval(next, 3000); }, 3000 + n * 1000);
+    });
+    // the #Leather / #Acrylic tiles also filter the gallery
+    document.querySelectorAll("[data-filter-link]").forEach((a) => {
+      a.addEventListener("click", () => {
+        const b = document.querySelector(`#gallery-filters button[data-filter="${a.dataset.filterLink}"]`);
+        if (b) setTimeout(() => b.click(), 350);
+      });
+    });
+  }
+
   /* ---------- baubles: click/tap to swing ---------- */
   document.querySelectorAll(".bauble").forEach((b) => {
     b.addEventListener("pointerenter", swing);
@@ -128,6 +180,7 @@
       a.href = waLink(`Hi Lumi Liv! I'm interested in the ${a.dataset.ask}. Could you tell me more?`);
     });
 
+    initHeroCollage();
     initGallery(waLink);
     initTilt();
     initMotion();

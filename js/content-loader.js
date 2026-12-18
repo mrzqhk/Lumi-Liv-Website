@@ -123,6 +123,21 @@
     }
     renderLoopCol("hero-col-up", data.hero.imagesColUp);
     renderLoopCol("hero-col-down", data.hero.imagesColDown);
+
+    // Bento collage: each card holds a stack of photos that christmas.js cycles
+    function renderSlides(elId, items) {
+      const wrap = document.getElementById(elId);
+      if (!wrap) return;
+      const list = (items || []).filter((it) => it && it.image);
+      wrap.innerHTML = list.map((it, i) =>
+        `<img class="bento-img${i === 0 ? " is-active" : ""}" src="${escapeHtml(it.image)}" alt="${escapeHtml(it.alt || "")}"${i === 0 ? "" : ' loading="lazy"'}>`
+      ).join("") || `<div class="placeholder">Add images in the admin panel</div>`;
+    }
+    const gal = (data.gallery && data.gallery.items) || [];
+    const byCat = (cat) => gal.filter((g) => g.category === cat);
+    renderSlides("hero-slides-main", [].concat(data.hero.imagesColUp || [], data.hero.imagesColDown || []));
+    renderSlides("hero-slides-a", byCat("leather").length ? byCat("leather") : gal.filter((_, i) => i % 2 === 0));
+    renderSlides("hero-slides-b", byCat("acrylic").length ? byCat("acrylic") : gal.filter((_, i) => i % 2 === 1));
   }
 
   function renderFounder(data) {
