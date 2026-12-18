@@ -98,7 +98,7 @@
   }
 
   /* ---------- button press: ripple from the tap point ---------- */
-  const pressSel = ".btn-primary, .nav-cta, .nav-pill, .btn-outline, .btn-fill, .xmas-ask, .bento-pill, .bento-badge, .gallery-filters button, .snow-toggle, .lb-btn, .newsletter-form button";
+  const pressSel = ".btn-primary, .nav-cta, .nav-pill, .btn-outline, .btn-fill, .xmas-ask, .bento-pill, .gallery-filters button, .newsletter-form button";
   document.addEventListener("pointerdown", (e) => {
     const btn = e.target.closest(pressSel);
     if (!btn || reduced) return;
@@ -138,7 +138,7 @@
         if (slot === main) paintDots(i, imgs.length);
       }
       // stagger the three cards so they never change at the same moment
-      setTimeout(() => { next(); setInterval(next, 3000); }, 3000 + n * 1000);
+      setTimeout(() => { next(); setInterval(next, 5000); }, 5000 + n * 1600);
     });
     // the #Leather / #Acrylic tiles also filter the gallery
     document.querySelectorAll("[data-filter-link]").forEach((a) => {

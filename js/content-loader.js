@@ -107,7 +107,11 @@
 
   function renderHero(data) {
     document.getElementById("hero-eyebrow").textContent = data.hero.eyebrow;
-    document.getElementById("hero-headline").textContent = data.hero.headline;
+    // last line of the headline is set in gold italic
+    const lines = String(data.hero.headline || "").split("\n");
+    const last = lines.length > 1 ? lines.pop() : "";
+    document.getElementById("hero-headline").innerHTML =
+      escapeHtml(lines.join("\n")) + (last ? `\n<em>${escapeHtml(last)}</em>` : "");
     document.getElementById("hero-subhead").textContent = data.hero.subhead;
     const cta = document.getElementById("hero-cta");
     cta.textContent = data.hero.ctaLabel;
