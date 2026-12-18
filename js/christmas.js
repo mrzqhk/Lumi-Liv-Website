@@ -85,6 +85,18 @@
     else if (running) { cancelAnimationFrame(raf); frame(); }
   });
 
+  /* ---------- header: highlight the section in view ---------- */
+  const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  if (navLinks.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle("nav-pill--active", a.getAttribute("href") === "#" + en.target.id));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    navLinks.forEach((a) => { const t = document.querySelector(a.getAttribute("href")); if (t) io.observe(t); });
+  }
+
   /* ---------- baubles: click/tap to swing ---------- */
   document.querySelectorAll(".bauble").forEach((b) => {
     b.addEventListener("pointerenter", swing);
@@ -97,7 +109,7 @@
   /* ---------- everything that needs rendered content ---------- */
   function onContent() {
     const data = window.LUMI_CONTENT || {};
-    const waNum = (data.contact && data.contact.whatsappNumber) || "916282564585";
+    const waNum = (data.contact && data.contact.whatsappNumber) || "919292623331";
     const waLink = (text) => `https://wa.me/${waNum}?text=${encodeURIComponent(text)}`;
 
     // floating WhatsApp button
