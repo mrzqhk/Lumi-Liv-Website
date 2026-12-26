@@ -66,7 +66,7 @@
     origin = tile;
     stopHint();
     pic.className = 'peek-pic' + (tile.classList.contains('cut') ? ' cut' : '') + (tile.classList.contains('sit') ? ' sit' : '');
-    pic.style.setProperty('--bg', colour || 'var(--mint)');
+    pic.style.setProperty('--bg', colour || 'var(--sage)');
     pic.firstElementChild.src = img.currentSrc || img.src;
     pic.firstElementChild.alt = name;
     document.getElementById('peek-name').textContent = name;
