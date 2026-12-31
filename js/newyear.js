@@ -148,7 +148,7 @@
   }
 
   /* ---------- button press: ripple from the tap point ---------- */
-  const pressSel = ".btn-primary, .nav-cta, .nav-pill, .btn-outline, .btn-fill, .ny-ask, .bento-pill, .gallery-filters button, .newsletter-form button";
+  const pressSel = ".btn-primary, .nav-cta, .nav-pill, .btn-outline, .btn-fill, .ny-ask, .gallery-filters button, .newsletter-form button";
   document.addEventListener("pointerdown", (e) => {
     const btn = e.target.closest(pressSel);
     if (!btn || reduced) return;
@@ -159,53 +159,6 @@
     dot.style.top = (e.clientY - r.top) + "px";
     btn.appendChild(dot);
     setTimeout(() => dot.remove(), 650);
-  });
-
-  /* ---------- hero collage: each card swaps its photo every 3s ---------- */
-  function initHeroCollage() {
-    const slots = ["hero-slides-main", "hero-slides-a", "hero-slides-b"]
-      .map((id) => document.getElementById(id)).filter(Boolean);
-    if (!slots.length) return;
-    const dots = document.getElementById("hero-dots");
-    const main = document.getElementById("hero-slides-main");
-    function paintDots(i, n) {
-      if (!dots) return;
-      if (dots.children.length !== n) dots.innerHTML = "<i></i>".repeat(n);
-      [...dots.children].forEach((d, k) => { d.classList.remove("on"); if (k === i) { void d.offsetWidth; d.classList.add("on"); } });
-    }
-    slots.forEach((slot, n) => {
-      const imgs = [...slot.querySelectorAll(".bento-img")];
-      if (imgs.length < 2) return;
-      let i = 0;
-      if (slot === main) paintDots(0, imgs.length);
-      if (reduced) return;
-      function next() {
-        if (document.hidden) return;
-        imgs.forEach((im) => im.classList.remove("was-active"));
-        imgs[i].classList.remove("is-active"); imgs[i].classList.add("was-active");
-        i = (i + 1) % imgs.length;
-        imgs[i].classList.add("is-active");
-        if (slot === main) paintDots(i, imgs.length);
-      }
-      // stagger the three cards so they never change at the same moment
-      setTimeout(() => { next(); setInterval(next, 5000); }, 5000 + n * 1600);
-    });
-    // the #Leather / #Acrylic tiles also filter the gallery
-    document.querySelectorAll("[data-filter-link]").forEach((a) => {
-      a.addEventListener("click", () => {
-        const b = document.querySelector(`#gallery-filters button[data-filter="${a.dataset.filterLink}"]`);
-        if (b) setTimeout(() => b.click(), 350);
-      });
-    });
-  }
-
-  /* ---------- baubles: click/tap to swing ---------- */
-  document.querySelectorAll(".bauble").forEach((b) => {
-    b.addEventListener("pointerenter", swing);
-    b.addEventListener("click", swing);
-    function swing() {
-      b.classList.remove("is-swung"); void b.offsetWidth; b.classList.add("is-swung");
-    }
   });
 
   /* ---------- toast ---------- */
@@ -271,7 +224,6 @@
     const ny = data.newYear || {};
 
     /* countdown, then the wish once it is 2027 */
-    const eyebrow = document.getElementById("hero-eyebrow");
     const heading = document.getElementById("ny-heading");
     const count = document.getElementById("ny-count");
     const pad = (n) => String(n).padStart(2, "0");
@@ -284,10 +236,6 @@
         count.querySelector('[data-u="h"]').textContent = pad(h);
         count.querySelector('[data-u="m"]').textContent = pad(m);
         count.querySelector('[data-u="s"]').textContent = pad(s);
-      }
-      if (eyebrow) {
-        const text = before ? `2027 in ${pad(h)}:${pad(m)}:${pad(s)}` : "Happy New Year 2027";
-        if (eyebrow.textContent !== text) eyebrow.textContent = text;
       }
       if (before !== was) {
         if (count) count.hidden = !before;
@@ -478,7 +426,6 @@
     });
 
     initNewYear(data);
-    initHeroCollage();
     initGallery(waLink);
     initTilt();
     initMotion();

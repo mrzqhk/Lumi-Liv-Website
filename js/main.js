@@ -1,5 +1,5 @@
-/* Header: hides on scroll down, reappears on scroll up; transparent over the
-   hero, solid once past it. Runs immediately — does not depend on GSAP or
+/* Header: hides on scroll down, reappears on scroll up; transparent at the
+   very top, solid once scrolled. Runs immediately — does not depend on GSAP or
    on content-loader having finished, so it always works. */
 (function initHeaderScroll() {
   const nav = document.querySelector(".site-nav");
@@ -10,10 +10,7 @@
 
   function update() {
     const y = window.scrollY;
-    const hero = document.querySelector(".hero");
-    const heroBottom = hero ? hero.offsetHeight - 80 : 400;
-
-    nav.classList.toggle("nav-solid", y > heroBottom);
+    nav.classList.toggle("nav-solid", y > 40);
 
     if (y > lastY && y > 80) {
       nav.classList.add("nav-hidden");
@@ -96,16 +93,6 @@ function runScrollAnimations() {
       }
     );
   });
-
-  // (hero parallax removed — replaced by the looping image columns, which animate via pure CSS)
-
-  // Hero entrance sequence (eyebrow -> headline -> subhead -> cta)
-  gsap.timeline({ defaults: { ease: "power3.out", duration: 0.9 } })
-    .from(".hero-content .eyebrow", { opacity: 0, y: 16 }, 0.1)
-    .from("#hero-headline", { opacity: 0, y: 26 }, 0.25)
-    .from("#hero-subhead", { opacity: 0, y: 20 }, 0.45)
-    .from("#hero-cta", { opacity: 0, y: 16 }, 0.6);
-  gsap.set(["#hero-headline", "#hero-subhead", "#hero-cta"], { clearProps: "transform" });
 
   // Services stitch-timeline: the thread fades in as the section arrives,
   // each node pops in like a stitch being pulled tight, copy and photo

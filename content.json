@@ -1,36 +1,89 @@
 {
   "hero": {
-    "eyebrow": "LUMI LIV",
+    "eyebrow": "Custom leather & acrylic gifts, wholesale & retail",
     "headline": "Precision Crafted.\nPersonally Yours.",
-    "subhead": "Custom leather & acrylic gifts and décor — laser cut, hand-finished, made to order. Wholesale & retail.",
     "ctaLabel": "Enquire Now",
     "ctaLink": "#contact",
-    "imagesColUp": [
+    "cards": [
       {
-        "image": "assets/products/acrylic-2027-gold.webp",
-        "alt": "Gold mirror acrylic 2027 sign"
+        "photos": [
+          {
+            "image": "assets/hero/octagon-tray.webp",
+            "alt": "Octagon leather tray"
+          },
+          {
+            "image": "assets/hero/laser-cutting.webp",
+            "alt": "Laser cutting a pattern"
+          },
+          {
+            "image": "assets/hero/tissue-box.webp",
+            "alt": "Stitched leather tissue box"
+          }
+        ]
       },
       {
-        "image": "assets/products/flower-box-maroon.webp",
-        "alt": "Maroon leather petal box"
+        "photos": [
+          {
+            "image": "assets/hero/ring-tray.webp",
+            "alt": "Green leather ring tray"
+          },
+          {
+            "image": "assets/hero/menu-stand.webp",
+            "alt": "Engraved acrylic menu stand"
+          },
+          {
+            "image": "assets/hero/leather-basket.webp",
+            "alt": "Two-tone leather basket"
+          }
+        ]
       },
       {
-        "image": "assets/products/leather-ring-tray-green.webp",
-        "alt": "Green leather ring tray"
-      }
-    ],
-    "imagesColDown": [
-      {
-        "image": "assets/products/acrylic-name-letter.webp",
-        "alt": "Name letter with acrylic charms"
+        "photos": [
+          {
+            "image": "assets/hero/petal-box.webp",
+            "alt": "Maroon leather petal box"
+          },
+          {
+            "image": "assets/hero/name-letter.webp",
+            "alt": "Name letter with acrylic charms"
+          },
+          {
+            "image": "assets/hero/vanity-box.webp",
+            "alt": "Leather vanity box with mirror"
+          }
+        ]
       },
       {
-        "image": "assets/products/leather-octagon-tray.webp",
-        "alt": "Octagon leather tray"
+        "photos": [
+          {
+            "image": "assets/hero/gold-2027.webp",
+            "alt": "Gold mirror acrylic 2027 sign"
+          },
+          {
+            "image": "assets/hero/heart-tray.webp",
+            "alt": "Heart-shaped leather tray"
+          },
+          {
+            "image": "assets/hero/princess-keychain.webp",
+            "alt": "Leather princess keychain"
+          }
+        ]
       },
       {
-        "image": "assets/products/wood-acrylic-hamper.webp",
-        "alt": "Wood and acrylic hamper"
+        "photos": [
+          {
+            "image": "assets/hero/gift-hamper.webp",
+            "alt": "Wood and acrylic hamper"
+          },
+          {
+            "image": "assets/hero/kerala-piravi.webp",
+            "alt": "Engraved Kerala Piravi stand"
+          },
+          {
+            "image": "assets/hero/laser-head.webp",
+            "alt": "Laser head at work"
+          }
+        ]
       }
     ]
   },

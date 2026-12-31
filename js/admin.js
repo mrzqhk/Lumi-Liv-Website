@@ -46,19 +46,15 @@
   }
 
   function buildHeroImageFields() {
-    const buildCol = (elId, items) => {
-      const wrap = $(elId);
-      wrap.innerHTML = "";
-      items.forEach((item, i) => {
-        const block = document.createElement("div");
-        block.className = "item-block";
-        block.innerHTML = `<h3>Image ${i + 1}</h3>`;
-        block.appendChild(imageField(item.image, (url) => item.image = url));
-        wrap.appendChild(block);
-      });
-    };
-    buildCol("hero-up-fields", content.hero.imagesColUp);
-    buildCol("hero-down-fields", content.hero.imagesColDown);
+    const wrap = $("hero-card-fields");
+    wrap.innerHTML = "";
+    content.hero.cards.forEach((card, c) => card.photos.forEach((item, i) => {
+      const block = document.createElement("div");
+      block.className = "item-block";
+      block.innerHTML = `<h3>Card ${c + 1}, photo ${i + 1}</h3>`;
+      block.appendChild(imageField(item.image, (url) => item.image = url));
+      wrap.appendChild(block);
+    }));
   }
 
   function buildFounderField() {
@@ -168,7 +164,6 @@
   function fillStaticFields() {
     $("f-hero-eyebrow").value = content.hero.eyebrow;
     $("f-hero-headline").value = content.hero.headline;
-    $("f-hero-subhead").value = content.hero.subhead;
     $("f-hero-cta").value = content.hero.ctaLabel;
 
     $("f-founder-name").value = content.founder.name;
@@ -213,7 +208,6 @@
   function bindStaticInputs() {
     $("f-hero-eyebrow").addEventListener("input", (e) => content.hero.eyebrow = e.target.value);
     $("f-hero-headline").addEventListener("input", (e) => content.hero.headline = e.target.value);
-    $("f-hero-subhead").addEventListener("input", (e) => content.hero.subhead = e.target.value);
     $("f-hero-cta").addEventListener("input", (e) => content.hero.ctaLabel = e.target.value);
 
     $("f-founder-name").addEventListener("input", (e) => content.founder.name = e.target.value);

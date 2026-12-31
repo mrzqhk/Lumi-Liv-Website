@@ -5,20 +5,16 @@
 
   const DEFAULT_CONTENT = {
     hero: {
-      eyebrow: "LUMI LIV",
+      eyebrow: "Custom leather & acrylic gifts, wholesale & retail",
       headline: "Precision Crafted.\nPersonally Yours.",
-      subhead: "Custom leather & acrylic gifts and décor — laser cut, hand-finished, made to order. Wholesale & retail.",
       ctaLabel: "Enquire Now",
       ctaLink: "#contact",
-      imagesColUp: [
-        { image: "", alt: "Leather craft piece" },
-        { image: "", alt: "Leather craft piece" },
-        { image: "", alt: "Leather craft piece" }
-      ],
-      imagesColDown: [
-        { image: "", alt: "Acrylic craft piece" },
-        { image: "", alt: "Acrylic craft piece" },
-        { image: "", alt: "Acrylic craft piece" }
+      cards: [
+        { photos: [{ image: "assets/hero/octagon-tray.webp", alt: "Octagon leather tray" }] },
+        { photos: [{ image: "assets/hero/ring-tray.webp", alt: "Green leather ring tray" }] },
+        { photos: [{ image: "assets/hero/petal-box.webp", alt: "Maroon leather petal box" }] },
+        { photos: [{ image: "assets/hero/gold-2027.webp", alt: "Gold mirror acrylic 2027 sign" }] },
+        { photos: [{ image: "assets/hero/gift-hamper.webp", alt: "Wood and acrylic hamper" }] }
       ]
     },
     founder: {
@@ -107,41 +103,24 @@
 
   function renderHero(data) {
     document.getElementById("hero-eyebrow").textContent = data.hero.eyebrow;
-    // last line of the headline is set in gold italic
+    // last line of the headline is set in highlighted italic
     const lines = String(data.hero.headline || "").split("\n");
     const last = lines.length > 1 ? lines.pop() : "";
     document.getElementById("hero-headline").innerHTML =
       escapeHtml(lines.join("\n")) + (last ? `\n<em>${escapeHtml(last)}</em>` : "");
-    document.getElementById("hero-subhead").textContent = data.hero.subhead;
     const cta = document.getElementById("hero-cta");
     cta.textContent = data.hero.ctaLabel;
     cta.setAttribute("href", data.hero.ctaLink || "#contact");
 
-    function renderLoopCol(elId, items) {
-      const wrap = document.getElementById(elId);
-      if (!wrap || !items || !items.length) return;
-      const tilesHtml = items.map((item) =>
-        `<div class="hero-visual-tile">${mediaFill(item.image, item.alt)}</div>`
-      ).join("");
-      wrap.innerHTML = tilesHtml + tilesHtml;
-    }
-    renderLoopCol("hero-col-up", data.hero.imagesColUp);
-    renderLoopCol("hero-col-down", data.hero.imagesColDown);
-
-    // Bento collage: each card holds a stack of photos that newyear.js cycles
-    function renderSlides(elId, items) {
-      const wrap = document.getElementById(elId);
-      if (!wrap) return;
-      const list = (items || []).filter((it) => it && it.image);
-      wrap.innerHTML = list.map((it, i) =>
-        `<img class="bento-img${i === 0 ? " is-active" : ""}" src="${escapeHtml(it.image)}" alt="${escapeHtml(it.alt || "")}"${i === 0 ? "" : ' loading="lazy"'}>`
-      ).join("") || `<div class="placeholder">Add images in the admin panel</div>`;
-    }
-    const gal = (data.gallery && data.gallery.items) || [];
-    const byCat = (cat) => gal.filter((g) => g.category === cat);
-    renderSlides("hero-slides-main", [].concat(data.hero.imagesColUp || [], data.hero.imagesColDown || []));
-    renderSlides("hero-slides-a", byCat("leather").length ? byCat("leather") : gal.filter((_, i) => i % 2 === 0));
-    renderSlides("hero-slides-b", byCat("acrylic").length ? byCat("acrylic") : gal.filter((_, i) => i % 2 === 1));
+    // Five photo cards; landing.js moves each one to its next photo every 5 seconds.
+    // Only the first photo loads straight away, the rest wait in data-src.
+    const wrap = document.getElementById("hero-cards");
+    wrap.innerHTML = data.hero.cards.map((card) => {
+      const photos = (card.photos || []).filter((p) => p && p.image);
+      return `<div class="hero-card">${photos.map((p, i) =>
+        `<img ${i ? "data-src" : 'class="is-on" src'}="${escapeHtml(p.image)}" alt="${escapeHtml(p.alt || "")}">`
+      ).join("")}</div>`;
+    }).join("");
   }
 
   function renderFounder(data) {
@@ -320,12 +299,15 @@
     if (stored) {
       try {
         const saved = JSON.parse(stored);
-        if (saved.newYear) { render(saved); return; }
-        // edits saved in this browser before the New Year section existed:
-        // keep them and add just that section from the site's content file
+        if (saved.newYear && saved.hero && saved.hero.cards) { render(saved); return; }
+        // edits saved in this browser before the New Year section or the photo
+        // cards existed: keep them and add just those from the site's content file
         fetch("content.json?t=" + Date.now(), { cache: "no-store" })
           .then((res) => res.json())
-          .then((site) => { saved.newYear = site.newYear; })
+          .then((site) => {
+            saved.newYear = saved.newYear || site.newYear;
+            if (!saved.hero || !saved.hero.cards) saved.hero = site.hero;
+          })
           .catch(() => {})
           .then(() => render(saved));
         return;
