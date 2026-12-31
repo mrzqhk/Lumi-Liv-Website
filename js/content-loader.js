@@ -128,7 +128,7 @@
     renderLoopCol("hero-col-up", data.hero.imagesColUp);
     renderLoopCol("hero-col-down", data.hero.imagesColDown);
 
-    // Bento collage: each card holds a stack of photos that christmas.js cycles
+    // Bento collage: each card holds a stack of photos that newyear.js cycles
     function renderSlides(elId, items) {
       const wrap = document.getElementById(elId);
       if (!wrap) return;
@@ -197,16 +197,16 @@
       </div>`).join("");
   }
 
-  function renderChristmas(data) {
-    const x = data.christmas;
-    const wrap = document.getElementById("xmas-grid");
+  function renderNewYear(data) {
+    const x = data.newYear;
+    const wrap = document.getElementById("ny-grid");
     if (!wrap) return;
-    const section = wrap.closest(".xmas-edit-section");
+    const section = wrap.closest(".ny-season-section");
     if (!x || !x.items || !x.items.length) { if (section) section.style.display = "none"; return; }
     if (section) section.style.display = "";
-    document.getElementById("xmas-eyebrow").textContent = x.eyebrow || "";
-    document.getElementById("xmas-heading").textContent = x.heading || "";
-    document.getElementById("xmas-intro").textContent = x.intro || "";
+    document.getElementById("ny-heading").textContent = x.heading || "";
+    document.getElementById("ny-intro").textContent = x.intro || "";
+    document.getElementById("ny-sub").textContent = x.productsHeading || "";
     const shapes = ["scallop", "blob", "arch"];
     const outlineD = (shape) => {
       const el = document.getElementById("outline-" + shape);
@@ -215,14 +215,14 @@
     wrap.innerHTML = x.items.map((item, i) => {
       const shape = shapes.indexOf(item.shape) >= 0 ? item.shape : shapes[i % 3];
       return `
-      <article class="xmas-card">
-        <div class="xmas-cut-wrap">
-          <svg class="xmas-ring" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="${outlineD(shape)}"/></svg>
-          <div class="xmas-cut shape-${shape}">${mediaFill(item.image, item.title)}</div>
+      <article class="ny-card">
+        <div class="ny-cut-wrap">
+          <svg class="ny-ring" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="${outlineD(shape)}"/></svg>
+          <div class="ny-cut shape-${shape}">${mediaFill(item.image, item.title)}</div>
         </div>
         <h3>${escapeHtml(item.title || "")}</h3>
         <span class="note">${escapeHtml(item.note || "")}</span>
-        <a class="xmas-ask" data-ask="${escapeHtml(item.title || "piece")}" href="#contact" target="_blank" rel="noopener">Ask about this <span>&rarr;</span></a>
+        <a class="ny-ask" data-ask="${escapeHtml(item.title || "piece")}" href="#contact" target="_blank" rel="noopener">Ask about this <span>&rarr;</span></a>
       </article>`;
     }).join("");
   }
@@ -298,7 +298,7 @@
     renderSection("founder", renderFounder, content);
     renderSection("services", renderServices, content);
     renderSection("gallery", renderGallery, content);
-    renderSection("christmas", renderChristmas, content);
+    renderSection("newYear", renderNewYear, content);
     renderSection("occasions", renderOccasions, content);
     renderSection("banner", renderBanner, content);
     renderSection("lifestyle", renderLifestyle, content);
@@ -319,7 +319,15 @@
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
       try {
-        render(JSON.parse(stored));
+        const saved = JSON.parse(stored);
+        if (saved.newYear) { render(saved); return; }
+        // edits saved in this browser before the New Year section existed:
+        // keep them and add just that section from the site's content file
+        fetch("content.json?t=" + Date.now(), { cache: "no-store" })
+          .then((res) => res.json())
+          .then((site) => { saved.newYear = site.newYear; })
+          .catch(() => {})
+          .then(() => render(saved));
         return;
       } catch (e) {
         console.warn("Stored content invalid, falling back to content.json", e);

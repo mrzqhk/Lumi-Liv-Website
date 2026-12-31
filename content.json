@@ -7,30 +7,30 @@
     "ctaLink": "#contact",
     "imagesColUp": [
       {
-        "image": "assets/products/flower-box-christmas-cake.webp",
-        "alt": "Leather petal box with a Christmas cake"
-      },
-      {
-        "image": "assets/products/ornament-tree-name.webp",
-        "alt": "Personalised acrylic tree ornament"
-      },
-      {
-        "image": "assets/products/acrylic-2027-christmas.webp",
-        "alt": "2027 acrylic Christmas topper"
-      }
-    ],
-    "imagesColDown": [
-      {
         "image": "assets/products/acrylic-2027-gold.webp",
         "alt": "Gold mirror acrylic 2027 sign"
       },
       {
-        "image": "assets/products/leather-ring-tray-green.webp",
-        "alt": "Green leather ring tray"
+        "image": "assets/products/flower-box-maroon.webp",
+        "alt": "Maroon leather petal box"
       },
       {
-        "image": "assets/products/ornament-snowflake.webp",
-        "alt": "Gold and white snowflake ornament"
+        "image": "assets/products/leather-ring-tray-green.webp",
+        "alt": "Green leather ring tray"
+      }
+    ],
+    "imagesColDown": [
+      {
+        "image": "assets/products/acrylic-name-letter.webp",
+        "alt": "Name letter with acrylic charms"
+      },
+      {
+        "image": "assets/products/leather-octagon-tray.webp",
+        "alt": "Octagon leather tray"
+      },
+      {
+        "image": "assets/products/wood-acrylic-hamper.webp",
+        "alt": "Wood and acrylic hamper"
       }
     ]
   },
@@ -153,8 +153,8 @@
         "image": "assets/products/leather-makeup-box.webp"
       },
       {
-        "label": "Christmas",
-        "image": "assets/products/ornament-tree-name.webp"
+        "label": "New Year",
+        "image": "assets/products/acrylic-2027-gold.webp"
       }
     ]
   },
@@ -263,45 +263,55 @@
       ]
     }
   },
-  "christmas": {
-    "eyebrow": "THE CHRISTMAS EDIT",
-    "heading": "Made for the season.",
-    "intro": "Ornaments with names on them, keepsakes for the new year and gift boxes worth unwrapping slowly. Each one is cut and finished in our studio.",
+  "newYear": {
+    "heading": "Happy New Year 2027.",
+    "headingBefore": "Goodbye 2026.\nHello 2027.",
+    "intro": "Thank you for every order, sketch and late-night idea you sent us. We wish you and your family a bright, healthy year ahead.",
+    "productsHeading": "Gifts to start the year with",
+    "wishes": [
+      "May this year fit you perfectly, as if it were made to order.",
+      "May your plans be sharp, your days be smooth and your edges well finished.",
+      "May the good moments be engraved deep and the bad ones wipe clean.",
+      "May every rough sketch you have turn into something real.",
+      "May your home be full, your table be loud and your heart be light.",
+      "May you be measured twice, cut once and right the first time.",
+      "May this year hold together like a good hand stitch."
+    ],
     "items": [
       {
-        "image": "assets/products/ornament-tree-name.webp",
-        "title": "Name Tree Ornament",
-        "note": "Acrylic, any name",
+        "image": "assets/products/acrylic-2027-gold.webp",
+        "title": "2027 Gold Sign",
+        "note": "Gold mirror acrylic",
         "shape": "scallop"
       },
       {
-        "image": "assets/products/flower-box-christmas-cake.webp",
+        "image": "assets/products/flower-box-maroon.webp",
         "title": "Petal Gift Box",
         "note": "Leather and clear acrylic",
         "shape": "blob"
       },
       {
-        "image": "assets/products/acrylic-2027-christmas.webp",
-        "title": "2027 Table Topper",
-        "note": "Layered colour acrylic",
+        "image": "assets/products/acrylic-name-letter.webp",
+        "title": "Name Letter",
+        "note": "Acrylic, any name",
         "shape": "arch"
       },
       {
-        "image": "assets/products/ornament-snowflake.webp",
-        "title": "Snowflake Ornament",
-        "note": "Gold mirror acrylic",
+        "image": "assets/products/leather-heart-tray.webp",
+        "title": "Heart Tray",
+        "note": "Leather with clear lid",
         "shape": "blob"
       },
       {
-        "image": "assets/products/keychain-reindeer.webp",
-        "title": "Reindeer Keychain",
-        "note": "Laser-cut leather",
+        "image": "assets/products/wood-acrylic-hamper.webp",
+        "title": "Gift Hamper",
+        "note": "Wood and acrylic",
         "shape": "arch"
       },
       {
-        "image": "assets/products/keychain-princess.webp",
-        "title": "Princess Keychain",
-        "note": "Laser-cut leather",
+        "image": "assets/products/leather-makeup-box.webp",
+        "title": "Vanity Box",
+        "note": "Leather with mirror",
         "shape": "scallop"
       }
     ]
