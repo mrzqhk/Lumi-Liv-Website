@@ -9,12 +9,12 @@
       headline: "Precision Crafted.\nPersonally Yours.",
       ctaLabel: "Enquire Now",
       ctaLink: "#contact",
-      cards: [
-        { photos: [{ image: "assets/hero/octagon-tray.webp", alt: "Octagon leather tray" }] },
-        { photos: [{ image: "assets/hero/ring-tray.webp", alt: "Green leather ring tray" }] },
-        { photos: [{ image: "assets/hero/petal-box.webp", alt: "Maroon leather petal box" }] },
-        { photos: [{ image: "assets/hero/gold-2027.webp", alt: "Gold mirror acrylic 2027 sign" }] },
-        { photos: [{ image: "assets/hero/gift-hamper.webp", alt: "Wood and acrylic hamper" }] }
+      photos: [
+        { image: "assets/hero/petal-box.webp", alt: "Maroon leather petal box" },
+        { image: "assets/hero/heart-tray.webp", alt: "Heart-shaped leather tray" },
+        { image: "assets/hero/gift-hamper.webp", alt: "Wood and acrylic hamper" },
+        { image: "assets/hero/octagon-tray.webp", alt: "Octagon leather tray" },
+        { image: "assets/hero/ring-tray.webp", alt: "Green leather ring tray" }
       ]
     },
     founder: {
@@ -112,15 +112,12 @@
     cta.textContent = data.hero.ctaLabel;
     cta.setAttribute("href", data.hero.ctaLink || "#contact");
 
-    // Five photo cards; landing.js moves each one to its next photo every 5 seconds.
-    // Only the first photo loads straight away, the rest wait in data-src.
-    const wrap = document.getElementById("hero-cards");
-    wrap.innerHTML = data.hero.cards.map((card) => {
-      const photos = (card.photos || []).filter((p) => p && p.image);
-      return `<div class="hero-card">${photos.map((p, i) =>
-        `<img ${i ? "data-src" : 'class="is-on" src'}="${escapeHtml(p.image)}" alt="${escapeHtml(p.alt || "")}">`
-      ).join("")}</div>`;
-    }).join("");
+    // One row of photos; landing.js makes it scroll, loop and move on every 5 seconds.
+    // Photos wait in data-src until they are about to come into view.
+    document.getElementById("hero-cards").innerHTML = data.hero.photos
+      .filter((p) => p && p.image)
+      .map((p) => `<a class="hero-card" href="#gallery" tabindex="-1" draggable="false"><img data-src="${escapeHtml(p.image)}" alt="${escapeHtml(p.alt || "")}" draggable="false"></a>`)
+      .join("");
   }
 
   function renderFounder(data) {
@@ -174,36 +171,6 @@
         <div class="occasion-circle">${mediaFill(item.image, item.label)}</div>
         <span class="occasion-label">${escapeHtml(item.label)}</span>
       </div>`).join("");
-  }
-
-  function renderNewYear(data) {
-    const x = data.newYear;
-    const wrap = document.getElementById("ny-grid");
-    if (!wrap) return;
-    const section = wrap.closest(".ny-season-section");
-    if (!x || !x.items || !x.items.length) { if (section) section.style.display = "none"; return; }
-    if (section) section.style.display = "";
-    document.getElementById("ny-heading").textContent = x.heading || "";
-    document.getElementById("ny-intro").textContent = x.intro || "";
-    document.getElementById("ny-sub").textContent = x.productsHeading || "";
-    const shapes = ["scallop", "blob", "arch"];
-    const outlineD = (shape) => {
-      const el = document.getElementById("outline-" + shape);
-      return el ? el.getAttribute("d") : "";
-    };
-    wrap.innerHTML = x.items.map((item, i) => {
-      const shape = shapes.indexOf(item.shape) >= 0 ? item.shape : shapes[i % 3];
-      return `
-      <article class="ny-card">
-        <div class="ny-cut-wrap">
-          <svg class="ny-ring" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"><path d="${outlineD(shape)}"/></svg>
-          <div class="ny-cut shape-${shape}">${mediaFill(item.image, item.title)}</div>
-        </div>
-        <h3>${escapeHtml(item.title || "")}</h3>
-        <span class="note">${escapeHtml(item.note || "")}</span>
-        <a class="ny-ask" data-ask="${escapeHtml(item.title || "piece")}" href="#contact" target="_blank" rel="noopener">Ask about this <span>&rarr;</span></a>
-      </article>`;
-    }).join("");
   }
 
   function renderBanner(data) {
@@ -277,7 +244,6 @@
     renderSection("founder", renderFounder, content);
     renderSection("services", renderServices, content);
     renderSection("gallery", renderGallery, content);
-    renderSection("newYear", renderNewYear, content);
     renderSection("occasions", renderOccasions, content);
     renderSection("banner", renderBanner, content);
     renderSection("lifestyle", renderLifestyle, content);
@@ -299,14 +265,14 @@
     if (stored) {
       try {
         const saved = JSON.parse(stored);
-        if (saved.newYear && saved.hero && saved.hero.cards) { render(saved); return; }
-        // edits saved in this browser before the New Year section or the photo
-        // cards existed: keep them and add just those from the site's content file
+        if (saved.hero && saved.hero.photos) { render(saved); return; }
+        // edits saved in this browser before the scrolling photo
+        // row existed: keep them and take just the top section from the site's content file
         fetch("content.json?t=" + Date.now(), { cache: "no-store" })
           .then((res) => res.json())
           .then((site) => {
-            saved.newYear = saved.newYear || site.newYear;
-            if (!saved.hero || !saved.hero.cards) saved.hero = site.hero;
+            saved.hero = site.hero;
+            if (saved.occasions) saved.occasions.items = saved.occasions.items.filter((o) => o.label !== "New Year");
           })
           .catch(() => {})
           .then(() => render(saved));

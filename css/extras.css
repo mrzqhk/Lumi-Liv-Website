@@ -1,0 +1,148 @@
+/* ===== Lumi Liv: shared extras (home + machines pages) =====
+   Scroll progress, floating WhatsApp, gallery filters + lightbox, wavy cutouts
+   and small interaction helpers. The header and hero are in landing.css.
+   Fonts are inherited from style.css (Merriweather / Raleway). */
+:root { --ivory: #FFFDF8; }
+
+.wave-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- scroll progress ---------- */
+.scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+  background: linear-gradient(90deg, var(--rust), var(--gold), var(--brown));
+  transform-origin: 0 50%; transform: scaleX(0);
+  z-index: 60; pointer-events: none;
+}
+
+/* ---------- floating WhatsApp ---------- */
+.wa-float {
+  position: fixed; right: 18px; bottom: 18px; z-index: 55;
+  width: 54px; height: 54px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #25D366; color: #fff;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+  transition: transform .25s ease;
+}
+.wa-float:hover { transform: scale(1.08) rotate(-6deg); }
+.wa-float svg { width: 28px; height: 28px; }
+.wa-float::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid #25D366; animation: wa-ping 2.6s ease-out infinite;
+}
+@keyframes wa-ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
+
+/* ---------- "Ask about this" link in the photo viewer ---------- */
+.ask-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+  color: var(--ivory); text-decoration: none;
+  border: 1px solid rgba(255,253,248,0.35); border-radius: var(--radius-pill);
+  padding: 8px 16px; transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+.ask-link:hover, .ask-link:focus-visible { background: var(--ivory); color: var(--brown-ink); border-color: var(--ivory); }
+.ask-link span { transition: transform .3s ease; }
+.ask-link:hover span { transform: translateX(3px); }
+
+/* ---------- wavy cutouts elsewhere ---------- */
+.occasion-circle {
+  border: none !important; border-radius: 0 !important;
+  -webkit-clip-path: url(#wave-scallop); clip-path: url(#wave-scallop);
+  transition: transform .5s cubic-bezier(.22,.9,.3,1);
+}
+.occasion-item { cursor: default; }
+.occasion-item:hover .occasion-circle { transform: translateY(-6px) rotate(-4deg) scale(1.04); }
+.occasion-circle img { transition: transform .8s ease; }
+.occasion-item:hover .occasion-circle img { transform: scale(1.1); }
+
+/* ---------- gallery: filters, captions, lightbox ---------- */
+.gallery-filters {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  margin: -6px auto 30px; padding: 0 var(--gutter);
+}
+.gallery-filters button {
+  font: 500 .82rem/1 var(--sans); letter-spacing: .03em;
+  padding: 10px 18px; border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(43,27,14,0.22); background: transparent; color: var(--brown-ink);
+  cursor: pointer; transition: all .25s ease;
+}
+.gallery-filters button:hover { border-color: var(--brown-ink); }
+.gallery-filters button[aria-pressed="true"] { background: var(--brown-ink); color: var(--cream); border-color: var(--brown-ink); }
+.gallery-grid .gallery-tile { aspect-ratio: auto !important; border-radius: 14px; }
+.gallery-tile img { aspect-ratio: auto; height: auto !important; transition: transform .8s cubic-bezier(.22,.9,.3,1); }
+.gallery-tile:hover img { transform: scale(1.06); }
+.gallery-tile.is-hidden { display: none; }
+@media (max-width: 640px) { .gallery-grid { column-count: 2 !important; } }
+.gallery-tile .tile-cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 14px 12px;
+  color: var(--ivory); font-size: .82rem; font-weight: 600; letter-spacing: .02em;
+  background: linear-gradient(transparent, rgba(30,18,8,0.72));
+  opacity: 0; transform: translateY(8px); transition: all .35s ease;
+}
+.gallery-tile:hover .tile-cap, .gallery-tile:focus-visible .tile-cap { opacity: 1; transform: none; }
+@media (hover: none) { .gallery-tile .tile-cap { opacity: 1; transform: none; } }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 90;
+  display: grid; place-items: center; padding: 24px;
+  background: rgba(20,14,8,0.9);
+  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+}
+.lightbox.is-open { opacity: 1; visibility: visible; }
+.lightbox figure { margin: 0; max-width: min(92vw, 900px); text-align: center; }
+.lightbox img {
+  max-width: 100%; max-height: 74vh; border-radius: 14px; display: block; margin: 0 auto;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5);
+  transform: scale(.96); transition: transform .35s ease;
+}
+.lightbox.is-open img { transform: none; }
+.lightbox figcaption { color: var(--ivory); margin-top: 16px; display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.lightbox figcaption strong { font-family: var(--serif); font-weight: 400; font-size: 1.1rem; }
+.lightbox .lb-btn {
+  position: absolute; width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff;
+  font-size: 1.4rem; cursor: pointer; display: grid; place-items: center;
+  transition: background .2s ease;
+}
+.lightbox .lb-btn:hover { background: rgba(255,255,255,.2); }
+.lightbox .lb-close { top: 18px; right: 18px; }
+.lightbox .lb-prev { left: 18px; top: 50%; translate: 0 -50%; }
+.lightbox .lb-next { right: 18px; top: 50%; translate: 0 -50%; }
+@media (max-width: 640px) { .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 18px; translate: none; } }
+
+/* ---------- machines page: real photos in the frames ---------- */
+.photo-fill { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.22,.9,.3,1); }
+.machine-img:hover .photo-fill, .cap-img-wrap:hover .photo-fill, .machines-hero-img-wrap:hover .photo-fill { transform: scale(1.05); }
+.mh-photo { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float::after { animation: none !important; }
+}
+
+/* the logo in "A note from us" is shown whole — no cutout, no circle shadow */
+.founder-photo img { border-radius: 0; box-shadow: none; filter: drop-shadow(0 18px 30px rgba(43, 27, 14, 0.12)); object-fit: contain; aspect-ratio: auto; width: min(80%, 360px); }
+
+/* ===== Button press feedback (all buttons) ===== */
+.btn-primary, .nav-cta, .nav-pill, .btn-outline, .btn-fill, .ask-link,
+.gallery-filters button, .lb-btn, .newsletter-form button {
+  position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent;
+}
+.btn-primary:active, .nav-cta:active, .nav-pill:active, .btn-outline:active, .btn-fill:active, .ask-link:active,
+.gallery-filters button:active, .lb-btn:active, .newsletter-form button:active {
+  transform: scale(0.95); transition-duration: .1s;
+}
+.wa-float:active { transform: scale(0.9); }
+.press-ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  background: currentColor; opacity: .3;
+  animation: press-ripple .6s ease-out forwards;
+}
+@keyframes press-ripple { to { transform: scale(26); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .press-ripple { animation: none !important; }
+}
+/* fixed/absolute buttons keep their place */
+.lightbox .lb-btn { position: absolute; }
+
+/* the service photos slide in from the side; keep that from widening the page on phones */
+.services { overflow-x: clip; }

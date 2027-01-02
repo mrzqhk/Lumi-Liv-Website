@@ -1,13 +1,11 @@
 /* ===== landing.css: site header (home + machines pages) and the homepage hero =====
-   Permanent design, not part of any season. Seasonal styles live in newyear.css. */
+   Shared extras (gallery, WhatsApp button and so on) live in extras.css. */
 :root {
-  --ld-frame: #CFCDBA;
-  --ld-card: #EFEDE1;
-  --ld-mark: #E2DFC9;
-  --ld-ink: #23200F;
+  --ld-card: var(--cream);  /* same background as every other page */
+  --ld-mark: #EADFC6;
+  --ld-ink: var(--brown);
   --ld-serif: "Newsreader", "Merriweather", Georgia, serif;
   --ld-sans: "Inter", "Raleway", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --ld-gap: 14px; /* frame thickness around the hero */
 }
 
 /* ---------- header ---------- */
@@ -18,7 +16,7 @@
   background: var(--cream); border: 0; box-shadow: none;
   transition: transform .4s cubic-bezier(.4, 0, .2, 1), background .3s ease;
 }
-.home-page .site-nav { padding: 28px calc(var(--ld-gap) + clamp(18px, 2.5vw, 36px)) 14px; background: transparent; }
+.home-page .site-nav { padding-top: 22px; background: transparent; }
 .home-page .site-nav.nav-solid { padding-top: 12px; padding-bottom: 12px; background: var(--ld-card); }
 .site-nav.menu-open { transform: none; }
 .site-nav .nav-links { justify-self: start; gap: clamp(18px, 2.4vw, 34px); }
@@ -47,7 +45,7 @@
 .menu-panel {
   position: absolute; top: 100%; right: clamp(14px, 3vw, 44px); width: min(340px, calc(100vw - 28px));
   padding: 18px 26px 26px; border-radius: 14px; background: #FFFEFA; color: var(--ld-ink);
-  box-shadow: 0 24px 60px -20px rgba(35, 32, 15, .4); pointer-events: auto;
+  box-shadow: 0 24px 60px -20px rgba(61, 36, 20, .4); pointer-events: auto;
   opacity: 0; visibility: hidden; transform: translateY(-8px);
   transition: opacity .25s ease, transform .25s ease, visibility .25s;
 }
@@ -55,7 +53,7 @@
 .menu-panel a { text-decoration: none; }
 .menu-panel a:not(.menu-cta) {
   display: block; padding: 13px 0; font: 400 1.5rem/1.1 var(--ld-serif);
-  border-bottom: 1px solid rgba(35, 32, 15, .12);
+  border-bottom: 1px solid rgba(61, 36, 20, .14);
 }
 .menu-panel a:not(.menu-cta):hover { font-style: italic; }
 .menu-panel .menu-cta {
@@ -69,15 +67,11 @@
 }
 
 /* ---------- hero ---------- */
-.hero.hero-framed {
-  display: block; min-height: 0; padding: var(--ld-gap);
-  background: linear-gradient(180deg, #D3D1BF, var(--ld-frame));
-}
+.hero.hero-framed { display: block; min-height: 0; padding: 0; background: var(--ld-card); }
 .hero-frame {
-  position: relative; overflow: hidden; border-radius: 14px; background: var(--ld-card);
-  height: calc(100svh - var(--ld-gap) * 2); min-height: 640px; max-height: 1040px;
+  position: relative; overflow: hidden;
+  height: 100svh; min-height: 640px; max-height: 1040px;
   display: flex; flex-direction: column;
-  box-shadow: 0 24px 50px -24px rgba(60, 57, 35, .45);
 }
 .hero-framed .hero-content {
   flex: 1; max-width: none; padding: 96px 20px 24px;
@@ -101,43 +95,46 @@
 .hero-cta:hover { background: var(--ld-ink); color: #FFF; }
 .hero-cta:active { transform: scale(.97); }
 
-/* five photos rising from the bottom edge; the outer two run off the sides */
+/* one long row of photos: swipe, drag, trackpad, arrow buttons or arrow keys.
+   landing.js sets each card's height, tallest in the middle of the screen. */
+.hero-row { position: relative; flex: none; height: 42%; }
 .hero-cards {
-  flex: none; align-self: center; display: flex; align-items: flex-end; gap: 6px;
-  width: 106%; height: 40%;
-}
-.hero-card {
-  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden;
-  border-radius: 12px 12px 0 0; background: var(--ld-mark);
-  animation: card-rise 1s cubic-bezier(.2, .8, .2, 1) both;
-}
-.hero-card:nth-child(1) { height: 63%; animation-delay: .24s; }
-.hero-card:nth-child(2) { height: 85%; animation-delay: .12s; }
-.hero-card:nth-child(3) { height: 100%; }
-.hero-card:nth-child(4) { height: 90%; animation-delay: .12s; }
-.hero-card:nth-child(5) { height: 79%; animation-delay: .24s; }
-@keyframes card-rise { from { transform: translateY(100%); } to { transform: none; } }
-.hero-card img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  height: 100%; display: flex; align-items: flex-end; gap: 6px;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab;
   opacity: 0;
 }
-/* the old photo stays solid underneath while the new one fades in over it */
-.hero-card img.was-on { opacity: 1; }
-.hero-card img.is-on { opacity: 1; z-index: 1; transition: opacity 1.2s ease; }
+.hero-cards::-webkit-scrollbar { display: none; }
+.hero-cards.is-ready { opacity: 1; animation: cards-rise 1s cubic-bezier(.2, .8, .2, 1) both; }
+.hero-cards.is-free { scroll-snap-type: none; }
+.hero-cards.is-held { cursor: grabbing; }
+.hero-cards.is-held .hero-card { pointer-events: none; }
+@keyframes cards-rise { from { transform: translateY(100%); } to { transform: none; } }
+.hero-card {
+  position: relative; flex: 0 0 20.8%; height: 80%; overflow: hidden; scroll-snap-align: center;
+  border-radius: 12px; background: var(--ld-mark); cursor: inherit;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.hero-card img { width: 100%; height: 100%; object-fit: cover; }
+.hero-card img:not([src]) { visibility: hidden; }
 .hero-cards:focus-visible { outline-offset: -4px; }
-
-/* the wave under the hero starts from the frame colour, so there is no seam */
-.hero-framed + .ny-season-section .wave-edge:first-child { background: var(--ld-frame); }
+.hero-arrow {
+  position: absolute; top: 58%; width: 46px; height: 46px; margin-top: -23px; padding: 0;
+  display: none; place-items: center; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255, 253, 248, .94); color: var(--ld-ink); box-shadow: 0 6px 18px -6px rgba(61, 36, 20, .5);
+  transition: background .25s ease, color .25s ease;
+}
+.hero-arrow.prev { left: clamp(14px, 2vw, 30px); }
+.hero-arrow.next { right: clamp(14px, 2vw, 30px); }
+.hero-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hero-arrow:hover { background: var(--ld-ink); color: #FFFEFA; }
+@media (hover: hover) and (pointer: fine) { .hero-arrow { display: grid; } }
 
 @media (max-width: 760px) {
-  :root { --ld-gap: 8px; }
-  .home-page .site-nav { padding-top: 18px; }
+  .home-page .site-nav { padding-top: 14px; }
   .hero-frame { min-height: 560px; max-height: 860px; }
   .hero-framed .hero-content { padding-top: 84px; }
   .hero-framed h1 { font-size: clamp(2.3rem, 11.6vw, 4rem); }
-  /* three photos on phones: one in the middle, one running off each side */
-  .hero-cards { width: 150%; height: 42%; }
-  .hero-card:nth-child(1), .hero-card:nth-child(5) { display: none; }
-  .hero-card:nth-child(2) { height: 80%; }
-  .hero-card:nth-child(4) { height: 87%; }
+  /* phones: one photo in the middle, its neighbours running off each side */
+  .hero-card { flex-basis: 52%; }
 }

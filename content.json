@@ -4,86 +4,62 @@
     "headline": "Precision Crafted.\nPersonally Yours.",
     "ctaLabel": "Enquire Now",
     "ctaLink": "#contact",
-    "cards": [
+    "photos": [
       {
-        "photos": [
-          {
-            "image": "assets/hero/octagon-tray.webp",
-            "alt": "Octagon leather tray"
-          },
-          {
-            "image": "assets/hero/laser-cutting.webp",
-            "alt": "Laser cutting a pattern"
-          },
-          {
-            "image": "assets/hero/tissue-box.webp",
-            "alt": "Stitched leather tissue box"
-          }
-        ]
+        "image": "assets/hero/petal-box.webp",
+        "alt": "Maroon leather petal box"
       },
       {
-        "photos": [
-          {
-            "image": "assets/hero/ring-tray.webp",
-            "alt": "Green leather ring tray"
-          },
-          {
-            "image": "assets/hero/menu-stand.webp",
-            "alt": "Engraved acrylic menu stand"
-          },
-          {
-            "image": "assets/hero/leather-basket.webp",
-            "alt": "Two-tone leather basket"
-          }
-        ]
+        "image": "assets/hero/heart-tray.webp",
+        "alt": "Heart-shaped leather tray"
       },
       {
-        "photos": [
-          {
-            "image": "assets/hero/petal-box.webp",
-            "alt": "Maroon leather petal box"
-          },
-          {
-            "image": "assets/hero/name-letter.webp",
-            "alt": "Name letter with acrylic charms"
-          },
-          {
-            "image": "assets/hero/vanity-box.webp",
-            "alt": "Leather vanity box with mirror"
-          }
-        ]
+        "image": "assets/hero/gift-hamper.webp",
+        "alt": "Wood and acrylic hamper"
       },
       {
-        "photos": [
-          {
-            "image": "assets/hero/gold-2027.webp",
-            "alt": "Gold mirror acrylic 2027 sign"
-          },
-          {
-            "image": "assets/hero/heart-tray.webp",
-            "alt": "Heart-shaped leather tray"
-          },
-          {
-            "image": "assets/hero/princess-keychain.webp",
-            "alt": "Leather princess keychain"
-          }
-        ]
+        "image": "assets/hero/laser-cutting.webp",
+        "alt": "Laser cutting a pattern"
       },
       {
-        "photos": [
-          {
-            "image": "assets/hero/gift-hamper.webp",
-            "alt": "Wood and acrylic hamper"
-          },
-          {
-            "image": "assets/hero/kerala-piravi.webp",
-            "alt": "Engraved Kerala Piravi stand"
-          },
-          {
-            "image": "assets/hero/laser-head.webp",
-            "alt": "Laser head at work"
-          }
-        ]
+        "image": "assets/hero/menu-stand.webp",
+        "alt": "Engraved acrylic menu stand"
+      },
+      {
+        "image": "assets/hero/name-letter.webp",
+        "alt": "Name letter with acrylic charms"
+      },
+      {
+        "image": "assets/hero/kerala-piravi.webp",
+        "alt": "Engraved Kerala Piravi stand"
+      },
+      {
+        "image": "assets/hero/tissue-box.webp",
+        "alt": "Stitched leather tissue box"
+      },
+      {
+        "image": "assets/hero/vanity-box.webp",
+        "alt": "Leather vanity box with mirror"
+      },
+      {
+        "image": "assets/hero/princess-keychain.webp",
+        "alt": "Leather princess keychain"
+      },
+      {
+        "image": "assets/hero/laser-head.webp",
+        "alt": "Laser head at work"
+      },
+      {
+        "image": "assets/hero/leather-basket.webp",
+        "alt": "Two-tone leather basket"
+      },
+      {
+        "image": "assets/hero/octagon-tray.webp",
+        "alt": "Octagon leather tray"
+      },
+      {
+        "image": "assets/hero/ring-tray.webp",
+        "alt": "Green leather ring tray"
       }
     ]
   },
@@ -204,10 +180,6 @@
       {
         "label": "Personal",
         "image": "assets/products/leather-makeup-box.webp"
-      },
-      {
-        "label": "New Year",
-        "image": "assets/products/acrylic-2027-gold.webp"
       }
     ]
   },
@@ -315,58 +287,5 @@
         }
       ]
     }
-  },
-  "newYear": {
-    "heading": "Happy New Year 2027.",
-    "headingBefore": "Goodbye 2026.\nHello 2027.",
-    "intro": "Thank you for every order, sketch and late-night idea you sent us. We wish you and your family a bright, healthy year ahead.",
-    "productsHeading": "Gifts to start the year with",
-    "wishes": [
-      "May this year fit you perfectly, as if it were made to order.",
-      "May your plans be sharp, your days be smooth and your edges well finished.",
-      "May the good moments be engraved deep and the bad ones wipe clean.",
-      "May every rough sketch you have turn into something real.",
-      "May your home be full, your table be loud and your heart be light.",
-      "May you be measured twice, cut once and right the first time.",
-      "May this year hold together like a good hand stitch."
-    ],
-    "items": [
-      {
-        "image": "assets/products/acrylic-2027-gold.webp",
-        "title": "2027 Gold Sign",
-        "note": "Gold mirror acrylic",
-        "shape": "scallop"
-      },
-      {
-        "image": "assets/products/flower-box-maroon.webp",
-        "title": "Petal Gift Box",
-        "note": "Leather and clear acrylic",
-        "shape": "blob"
-      },
-      {
-        "image": "assets/products/acrylic-name-letter.webp",
-        "title": "Name Letter",
-        "note": "Acrylic, any name",
-        "shape": "arch"
-      },
-      {
-        "image": "assets/products/leather-heart-tray.webp",
-        "title": "Heart Tray",
-        "note": "Leather with clear lid",
-        "shape": "blob"
-      },
-      {
-        "image": "assets/products/wood-acrylic-hamper.webp",
-        "title": "Gift Hamper",
-        "note": "Wood and acrylic",
-        "shape": "arch"
-      },
-      {
-        "image": "assets/products/leather-makeup-box.webp",
-        "title": "Vanity Box",
-        "note": "Leather with mirror",
-        "shape": "scallop"
-      }
-    ]
   }
 }

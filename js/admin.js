@@ -48,13 +48,13 @@
   function buildHeroImageFields() {
     const wrap = $("hero-card-fields");
     wrap.innerHTML = "";
-    content.hero.cards.forEach((card, c) => card.photos.forEach((item, i) => {
+    content.hero.photos.forEach((item, i) => {
       const block = document.createElement("div");
       block.className = "item-block";
-      block.innerHTML = `<h3>Card ${c + 1}, photo ${i + 1}</h3>`;
+      block.innerHTML = `<h3>Photo ${i + 1}</h3>`;
       block.appendChild(imageField(item.image, (url) => item.image = url));
       wrap.appendChild(block);
-    }));
+    });
   }
 
   function buildFounderField() {
